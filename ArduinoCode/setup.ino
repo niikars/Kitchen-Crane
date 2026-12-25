@@ -1,9 +1,10 @@
 /*
-Setup procedure for Kitchen Crane by Nikolay Krasilnikov
+Setup procedure for Kitchen Crane
+ by Nikolay Krasilnikov
 created 14-01-2024
 updated 20.01.2024-21.01.2024 25.01.2024 27.01.2024 04.02.2024 04.03.2024
         08.03.2024 14.03.2024-18.03.2024 04.04.2024 06.04.2024-07.04.2024
-        31.05.2024
+        31.05.2024 21.01.2026 23.01.2026 20.12.2026-22.12.2026
 */
 // Настраиваем пины микросхемы
 void setup() 
@@ -26,6 +27,10 @@ void setup()
   //Питание сенсоров
   pinMode(S_Cr_5, OUTPUT);
   pinMode(S_Dr_5, OUTPUT);
+  //Reset
+  // Очистить флаг сброса
+  MCUSR = 0;        
+  wdt_disable(); 
   // выключаем всё
   digitalWrite(D_Dr, LOW);
   digitalWrite(D_FDr, LOW);
@@ -50,18 +55,17 @@ void setup()
   pinMode(B_Stop, INPUT_PULLUP);
   pinMode(U_Int, INPUT_PULLUP);
   pinMode(B_Int, INPUT_PULLUP);
+  //Датчика касания
   pinMode(S_Cr, INPUT);
   pinMode(S_Dr, INPUT);
-  pinMode(M_I, INPUT_PULLUP);
+  //Мельница
+  pinMode(M_I, INPUT);
   
   // прерывания
   Serial.println("Interrupts");
   noInterrupts();
   attachInterrupt(digitalPinToInterrupt(B_Int), BUTTONS, FALLING);
   attachInterrupt(digitalPinToInterrupt(U_Int), WorkPermition, CHANGE);
-  //attachInterrupt(digitalPinToInterrupt(S_Cr), SensorCr, CHANGE);
-  //attachInterrupt(digitalPinToInterrupt(S_Dr), SensorDr, CHANGE);
-  attachInterrupt(digitalPinToInterrupt(M_I), MillWorking, CHANGE);
   delay(MAIN_TOUT*2);
   Starting = false;
   //Если подано питание, то включаем режим разрешения работы
